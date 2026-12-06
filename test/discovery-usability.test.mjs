@@ -1,8 +1,13 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import Database from "better-sqlite3";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { fileURLToPath } from "node:url";
+import { HANDLERS, resetHealthObservationsForTests, setRegistryDbPathForTests } from "../src/index.js";
 
 const client = new Client({ name: "usability-regression", version: "1" }, { capabilities: {} });
 let transport;
@@ -37,19 +42,61 @@ test("standalone known chains route search, aliases normalize, explicit network 
   assert.ok(r.subgraphs.some(x => x.display_name === "Aave ARC Ethereum"));
 });
 
-test("empty search explains snapshot exclusions without declaring availability", async () => {
-  const r = await call("search_subgraphs", { query: "tolly-arc-mainnet", network: "arc" });
-  assert.equal(r.total, 0);
-  assert.equal(r.diagnostics.matching_records_before_visibility_filters, 1);
-  assert.equal(r.diagnostics.excluded_by.no_active_allocation, 1);
-  assert.equal(r.diagnostics.network_known_in_snapshot, true);
-  assert.equal(r.diagnostics.suggested_retry.arguments.include_unserved, true);
-  assert.equal(r.diagnostics.suggested_retry.arguments.network, "arc");
-  assert.match(r.discovery_filters.caveat, /Zero allocations or no indexing rewards does not prove/);
-  assert.equal(r.next_action.action, "broaden_discovery_before_execution");
-  const visible = await call("search_subgraphs", { query: "tolly-arc-mainnet", network: "arc", include_unserved: true });
-  assert.equal(visible.subgraphs[0].active_allocation_count, 0);
-  assert.equal(visible.subgraphs[0].freshness.live, null);
+test("empty search explains snapshot exclusions without declaring availability", () => {
+  // Injected row, not a live display name. The previous query, tolly-arc-mainnet,
+  // gained an active allocation on 2026-11-21, so the default search correctly
+  // stopped being empty.
+  const query = "zzemptyexclusionfixture";
+  const dir = mkdtempSync(join(tmpdir(), "registry-empty-search-"));
+  const fixture = new Database(join(dir, "registry.db"));
+  fixture.exec(`CREATE TABLE subgraphs (
+    id TEXT PRIMARY KEY,
+    display_name TEXT,
+    description TEXT,
+    auto_description TEXT,
+    domain TEXT,
+    protocol_type TEXT,
+    network TEXT,
+    reliability_score REAL,
+    ipfs_hash TEXT,
+    entity_count INTEGER,
+    canonical_entities TEXT,
+    powered_by_substreams INTEGER,
+    active_allocation_count INTEGER,
+    example_query TEXT,
+    denied_at INTEGER,
+    created_at INTEGER,
+    query_volume_30d INTEGER,
+    updated_at INTEGER
+  )`);
+  fixture.prepare(`INSERT INTO subgraphs (
+    id, display_name, description, auto_description, domain, protocol_type, network,
+    reliability_score, ipfs_hash, entity_count, canonical_entities, powered_by_substreams,
+    active_allocation_count, example_query, denied_at, created_at, query_volume_30d, updated_at
+  ) VALUES (?, ?, '', '', 'defi', 'dex', 'arc', 0.1, ?, 1, '[]', 0, 0, NULL, 0, 1700000000, 0, 1700000000)`).run(
+    "fixture-empty-exclusion", query, "QmFixtureEmptyExclusion",
+  );
+  fixture.close();
+  setRegistryDbPathForTests(join(dir, "registry.db"));
+  resetHealthObservationsForTests();
+  try {
+    const r = HANDLERS.search_subgraphs({ query, network: "arc" });
+    assert.equal(r.total, 0);
+    assert.equal(r.diagnostics.matching_records_before_visibility_filters, 1);
+    assert.equal(r.diagnostics.excluded_by.no_active_allocation, 1);
+    assert.equal(r.diagnostics.network_known_in_snapshot, true);
+    assert.equal(r.diagnostics.suggested_retry.arguments.include_unserved, true);
+    assert.equal(r.diagnostics.suggested_retry.arguments.network, "arc");
+    assert.match(r.discovery_filters.caveat, /Zero allocations or no indexing rewards does not prove/);
+    assert.equal(r.next_action.action, "broaden_discovery_before_execution");
+    const visible = HANDLERS.search_subgraphs({ query, network: "arc", include_unserved: true });
+    assert.equal(visible.subgraphs[0].display_name, query);
+    assert.equal(visible.subgraphs[0].active_allocation_count, 0);
+    assert.equal(visible.subgraphs[0].freshness.live, null);
+  } finally {
+    setRegistryDbPathForTests(null);
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("unknown network has bounded vocabulary diagnostics; empty corpus is not chain nonexistence", async () => {

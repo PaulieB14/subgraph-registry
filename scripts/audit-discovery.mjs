@@ -2,8 +2,47 @@
 // Credential-free end-to-end matrix; optional entrypoint permits published-byte comparison.
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import Database from "better-sqlite3";
 import { writeFileSync, existsSync } from "node:fs";
-import { resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { networkFilterRewrites } from "../src/index.js";
+
+// A display name that the current snapshot still hides for zero allocations.
+// Hardcoding one (tolly-arc-mainnet) fails the release gate once an indexer
+// allocates to it: the search is then correctly non-empty.
+function pickZeroAllocationProbe() {
+  const dbPath = join(dirname(fileURLToPath(import.meta.url)), "..", "data", "registry.db");
+  const db = new Database(dbPath, { readonly: true, fileMustExist: true });
+  try {
+    const rows = db.prepare(`
+      SELECT display_name, description, auto_description, network,
+             IFNULL(active_allocation_count, 0) AS active_allocation_count,
+             IFNULL(denied_at, 0) AS denied_at
+      FROM subgraphs
+    `).all();
+    const blobs = rows.map((row) => `${row.display_name || ""}\n${row.description || ""}\n${row.auto_description || ""}`.toLowerCase());
+    const candidates = rows
+      .filter((row) => row.active_allocation_count <= 0 && row.denied_at === 0 && row.network
+        && !networkFilterRewrites(row.network)
+        && row.display_name && row.display_name.length >= 16 && !/[\s%_]/.test(row.display_name))
+      .sort((a, b) => b.display_name.length - a.display_name.length || a.display_name.localeCompare(b.display_name));
+    for (const row of candidates) {
+      const needle = row.display_name.toLowerCase();
+      const clash = rows.some((other, i) => {
+        if (other.display_name === row.display_name && other.network === row.network
+          && other.active_allocation_count <= 0 && other.denied_at === 0) return false;
+        return blobs[i].includes(needle);
+      });
+      if (!clash) return { name: row.display_name, network: row.network };
+    }
+  } finally {
+    db.close();
+  }
+  throw new Error("discovery audit: no zero-allocation display name is unique in this snapshot");
+}
+
+const hidden = pickZeroAllocationProbe();
 const entry=resolve(process.argv[2] || "src/index.js");
 const output=process.argv[3];
 if (!existsSync(resolve(entry, "../../data/models/Xenova/all-MiniLM-L6-v2/onnx/model_quantized.onnx"))) throw new Error("Audit requires the bundled offline model; refusing a download fallback");
@@ -22,8 +61,8 @@ const cases=[
  ["Uniswap protocol version", "search_subgraphs",{query:"uniswap v4",network:"base",limit:3},r=>/uniswap.*v4|uniswap.*v.?4/i.test(r.subgraphs?.[0]?.display_name||"")],
  ["protocol entity composition", "search_subgraphs",{network:"arbitrum",protocol_type:"lending",entity:"liquidation",limit:3},r=>r.subgraphs?.length>0 && r.subgraphs.every(x=>x.network==="arbitrum-one"&&x.canonical_entities.includes("liquidation"))],
  ["new network Monad", "search_subgraphs",{network:"monad",limit:3},r=>r.subgraphs?.length>0 && r.subgraphs.every(x=>x.network==="monad")],
- ["hidden allocation explanation", "search_subgraphs",{query:"tolly-arc-mainnet",network:"arc",limit:3},r=>r.total===0 && r.diagnostics?.excluded_by?.no_active_allocation>0],
- ["zero allocation opt-in", "search_subgraphs",{query:"tolly-arc-mainnet",network:"arc",include_unserved:true,limit:3},r=>r.subgraphs?.some(x=>x.active_allocation_count===0)],
+ ["hidden allocation explanation", "search_subgraphs",{query:hidden.name,network:hidden.network,limit:3},r=>r.total===0 && r.diagnostics?.excluded_by?.no_active_allocation>0 && r.diagnostics?.network_known_in_snapshot===true],
+ ["zero allocation opt-in", "search_subgraphs",{query:hidden.name,network:hidden.network,include_unserved:true,limit:3},r=>r.subgraphs?.some(x=>x.display_name===hidden.name && x.active_allocation_count===0 && x.freshness?.live===null)],
  ["denied opt-in visible", "search_subgraphs",{network:"arc",include_denied:true,include_unserved:true,limit:20},r=>r.subgraphs?.some(x=>x.denied)],
  ["default testnet exclusion", "search_subgraphs",{query:"uniswap",limit:5},r=>r.subgraphs?.every(x=>!x.testnet)],
  ["fresh candidates companion", "search_subgraphs",{query:"uniswap",limit:3},r=>r.emerging?.length>0 && !!r.emerging_caveat],

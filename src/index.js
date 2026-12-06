@@ -56,7 +56,9 @@ const PKG_VERSION = (() => {
 })();
 
 const DATA_DIR = join(__dirname, "..", "data");
-const DB_PATH = join(DATA_DIR, "registry.db");
+// Reassigned only by setRegistryDbPathForTests. Production always opens the
+// shipped file, then ensureDb() rejects anything whose hash is not pinned.
+let DB_PATH = join(DATA_DIR, "registry.db");
 const OPENAPI_JSON_PATH = join(DATA_DIR, "openapi.json");
 // Bundled with the npm package so runtime semantic search has zero
 // network dependency. Same model fastembed uses at crawl time
@@ -285,6 +287,15 @@ function normalizeNetwork(name) {
   return NETWORK_ALIASES[k] || k;
 }
 
+// True when search would not filter on this exact stored network value.
+// Used by the discovery audit so a probe row is not selected from `arbitrum`
+// or `xdai`, which normalize to different corpus ids.
+export function networkFilterRewrites(name) {
+  if (!name || typeof name !== "string") return false;
+  const k = name.trim().toLowerCase();
+  return k !== name || Object.prototype.hasOwnProperty.call(NETWORK_ALIASES, k);
+}
+
 // Networks the corpus actually contains, so a chain word in a goal can be told
 // apart from a protocol that happens to share a chain's name. Built once from
 // the DB rather than hardcoded, so a new chain in a re-crawl works immediately.
@@ -305,6 +316,19 @@ const KNOWN_NETWORKS = {
     return _knownNetworks.has(name);
   },
 };
+
+// Test hook: point discovery at a fixture database. A zero-allocation display
+// name in the shipped snapshot can gain an indexer between publishes, so tests
+// of the empty-result explanation must not hardcode a live row. Not read from
+// the environment — that would let a process skip the shipped-db hash check.
+export function setRegistryDbPathForTests(path) {
+  if (db) {
+    db.close();
+    db = null;
+  }
+  DB_PATH = path || join(DATA_DIR, "registry.db");
+  _knownNetworks = null;
+}
 
 // ── Testnets ───────────────────────────────────────────────
 // 723 of the 5,425 served, non-denied subgraphs (13.3%) are on testnets, and
