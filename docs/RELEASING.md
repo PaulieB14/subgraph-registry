@@ -12,7 +12,8 @@ crawler just to obtain access to publishing credentials.
    The new workflow cannot be safely exercised from its unmerged branch.
 2. Confirm main contains the desired stable `x.y.z` in `package.json`, both
    `server.json` locations, the `SKILL.md` install/hash pins and frontmatter,
-   `PINNED_NPX_PACKAGE` in `src/index.js` (CI checks it matches) and OpenAPI metadata.
+   the identical `skills/subgraph-registry/SKILL.md` copy, the `mcp.json` npx
+   pin, `PINNED_NPX_PACKAGE` in `src/index.js` (CI checks it matches) and OpenAPI metadata.
    Use a new minor version for new compatible tools (patch releases such as **0.13.2** fix behaviour without new tools).
 3. Existing repository secrets `NPM_TOKEN` and `CLAWHUB_CONFIG_JSON` must authorize
    the targets. Their existence is not proof of validity or package scope. Never

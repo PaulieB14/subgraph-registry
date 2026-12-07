@@ -21,6 +21,13 @@ docs/
 .github/
 *.parquet
 
+# Directory discovery lives in git (root mcp.json plus a byte-identical
+# skills/subgraph-registry/SKILL.md). ClawHub still publishes the root
+# SKILL.md only; packing the copy or the stdio config would change the
+# skill bundle the security scan and version hashes already cover.
+skills/
+mcp.json
+
 # The 70MB registry.db ships via npm, NOT the ClawHub skill (instruction-only).
 # Packing it bloats the artifact and breaks server-side finalization (phantom versions).
 data/*.db

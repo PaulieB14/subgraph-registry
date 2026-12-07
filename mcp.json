@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "subgraph-registry": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "subgraph-registry-mcp@0.13.7"
+      ],
+      "env": {
+        "THE_GRAPH_STUDIO_API_KEY": "${env:THE_GRAPH_STUDIO_API_KEY}"
+      }
+    }
+  }
+}

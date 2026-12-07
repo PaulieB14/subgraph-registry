@@ -86,12 +86,15 @@ jobs:
       - name: Verify the SKILL.md install pin matches the package version
         # SKILL.md told agents to install 0.9.2 while main shipped 0.9.4, so an
         # agent following the documented command got different code than the
-        # repo describes.
+        # repo describes. mcp.json and the skills/ copy are the same pin.
         run: |
           PKG=$(node -p "require('./package.json').version")
           PIN=$(grep -oE 'subgraph-registry-mcp@[0-9]+\.[0-9]+\.[0-9]+' SKILL.md | head -1 | sed 's/.*@//')
-          echo "  package.json: $PKG / SKILL.md pin: $PIN"
+          MCP=$(node -p "require('./mcp.json').mcpServers['subgraph-registry'].args.find(a => String(a).startsWith('subgraph-registry-mcp@')).split('@')[1]")
+          echo "  package.json: $PKG / SKILL.md pin: $PIN / mcp.json pin: $MCP"
           [ "$PKG" = "$PIN" ] || { echo "::error::SKILL.md pins $PIN but package.json is $PKG" >&2; exit 1; }
+          [ "$PKG" = "$MCP" ] || { echo "::error::mcp.json pins $MCP but package.json is $PKG" >&2; exit 1; }
+          cmp -s SKILL.md skills/subgraph-registry/SKILL.md || { echo "::error::skills/subgraph-registry/SKILL.md drifted from root SKILL.md" >&2; exit 1; }
 
       - name: Verify the DB fallback download URL still resolves
         # ensureDb falls back to this URL when the bundled DB is missing. If it

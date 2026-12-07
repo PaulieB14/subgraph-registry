@@ -155,12 +155,16 @@ jobs:
       - name: Assert semantic_search model loads offline (guards the 0.6.0-style silent break)
         run: node scripts/assert-semantic.js
 
-      - name: Template live count/version/hash into package.json + SKILL.md
+      - name: Template live count/version/hash into package.json, SKILL.md, mcp.json
         # Keeps the agent-facing subgraph count, version, and DB hash from drifting
         # (previously hardcoded; SKILL.md — the ClawHub content — was never regenerated).
+        # Root SKILL.md stays the ClawHub source. skills/subgraph-registry/SKILL.md is
+        # a byte copy for scanners that only look under skills/; rewrite it here so
+        # the two cannot diverge on a registry bump. mcp.json is the committed stdio
+        # config (same npx pin as README). Fail if either pin cannot be found.
         run: |
           python3 - <<'PY'
-          import sqlite3, re, json, hashlib
+          import sqlite3, re, json, hashlib, os, shutil
           count = sqlite3.connect('data/registry.db').execute('SELECT COUNT(*) FROM subgraphs').fetchone()[0]
           ver = json.load(open('package.json'))['version']
           h = hashlib.sha256(open('data/registry.db','rb').read()).hexdigest()
@@ -174,10 +178,41 @@ jobs:
           s = re.sub(r'`\d+\.\d+\.\d+`', '`' + ver + '`', s)
           s = re.sub(r'SHA-256\(registry\.db\) = [a-f0-9]{64}', 'SHA-256(registry.db) = ' + h, s)
           open('SKILL.md','w').write(s)
+          skill_copy = 'skills/subgraph-registry/SKILL.md'
+          os.makedirs(os.path.dirname(skill_copy), exist_ok=True)
+          shutil.copyfile('SKILL.md', skill_copy)
           r = open('README.md').read()
-          r = re.sub(r'subgraph-registry-mcp@\d+\.\d+\.\d+', 'subgraph-registry-mcp@' + ver, r)
+          r, n = re.subn(r'subgraph-registry-mcp@\d+\.\d+\.\d+', 'subgraph-registry-mcp@' + ver, r)
+          if n < 1:
+              raise SystemExit('README.md has no subgraph-registry-mcp@x.y.z pin to update')
           open('README.md','w').write(r)
-          print(f'templated docs: count={cs} ver={ver} hash={h[:12]}')
+          mcp_path = 'mcp.json'
+          mcp = json.load(open(mcp_path))
+          server = (mcp.get('mcpServers') or {}).get('subgraph-registry')
+          if not isinstance(server, dict):
+              raise SystemExit('mcp.json missing mcpServers.subgraph-registry')
+          args = server.get('args')
+          if not isinstance(args, list):
+              raise SystemExit('mcp.json subgraph-registry.args is not a list')
+          pin = 'subgraph-registry-mcp@' + ver
+          replaced = False
+          new_args = []
+          for arg in args:
+              if isinstance(arg, str) and re.fullmatch(r'subgraph-registry-mcp@\d+\.\d+\.\d+', arg):
+                  new_args.append(pin)
+                  replaced = True
+              else:
+                  new_args.append(arg)
+          if not replaced:
+              raise SystemExit('mcp.json missing pinned subgraph-registry-mcp@x.y.z arg')
+          server['args'] = new_args
+          placeholder = (server.get('env') or {}).get('THE_GRAPH_STUDIO_API_KEY', '')
+          if not isinstance(placeholder, str) or 'THE_GRAPH_STUDIO_API_KEY' not in placeholder or placeholder[:1] not in ('$', '<'):
+              raise SystemExit('mcp.json THE_GRAPH_STUDIO_API_KEY must stay an env placeholder, never a real key')
+          with open(mcp_path, 'w') as f:
+              json.dump(mcp, f, indent=2)
+              f.write('\n')
+          print(f'templated docs: count={cs} ver={ver} hash={h[:12]} mcp={pin}')
           PY
 
       - name: Regenerate OpenAPI spec
@@ -212,9 +247,11 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          # Stage the four interlocked artifacts together — the repo is
-          # never published in an inconsistent state.
-          git add data/registry.db python/data/ docs/ src/index.js package.json server.json openapi.yaml data/openapi.json data/models/ SKILL.md scripts/assert-semantic.js
+          # Stage the interlocked artifacts together — the repo is never
+          # published in an inconsistent state. README, mcp.json and the
+          # skills/ copy are included so the npx pin rewrite above is
+          # committed instead of left unstaged.
+          git add data/registry.db python/data/ docs/ src/index.js package.json server.json openapi.yaml data/openapi.json data/models/ SKILL.md skills/subgraph-registry/SKILL.md mcp.json README.md scripts/assert-semantic.js
           if git diff --cached --quiet; then
             echo "no-op (no DB/docs/hash changes); skipping commit + publish"
             echo "committed=false" >> "$GITHUB_OUTPUT"
