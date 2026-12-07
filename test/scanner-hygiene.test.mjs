@@ -33,13 +33,28 @@ test("npx references are literal and pinned to this release", () => {
   assert.equal(PINNED_NPX_PACKAGE, `subgraph-registry-mcp@${pkg.version}`);
   const src = read("src/index.js");
   assert.doesNotMatch(src, /subgraph-registry-mcp@\$\{/, "no variable-built npx spec");
-  for (const f of ["README.md", "SKILL.md"]) {
+  for (const f of ["README.md", "SKILL.md", "skills/subgraph-registry/SKILL.md", "mcp.json"]) {
     const text = read(f);
     for (const m of text.matchAll(/subgraph-registry-mcp@([0-9A-Za-z.\-]+)/g)) {
       assert.equal(m[1], pkg.version, `${f} pins ${m[0]}`);
     }
     assert.doesNotMatch(text, /npx(?:\s+-y)?\s+subgraph-registry-mcp(?![@\w-])/, `${f} has an unpinned npx reference`);
   }
+});
+
+test("skills copy matches root SKILL.md and mcp.json is the published stdio server", () => {
+  assert.equal(read("skills/subgraph-registry/SKILL.md"), read("SKILL.md"));
+  const mcp = JSON.parse(read("mcp.json"));
+  const server = mcp.mcpServers["subgraph-registry"];
+  assert.equal(server.command, "npx");
+  assert.deepEqual(server.args, ["-y", `subgraph-registry-mcp@${pkg.version}`]);
+  const key = server.env.THE_GRAPH_STUDIO_API_KEY;
+  assert.equal(key, "${env:THE_GRAPH_STUDIO_API_KEY}");
+  const wf = read(".github/workflows/update-registry.yml");
+  assert.match(wf, /shutil\.copyfile\('SKILL\.md', skill_copy\)/);
+  assert.match(wf, /mcp\.json missing pinned subgraph-registry-mcp@x\.y\.z arg/);
+  assert.match(wf, /git add[^\n]*mcp\.json/);
+  assert.match(wf, /git add[^\n]*skills\/subgraph-registry\/SKILL\.md/);
 });
 
 test("every env var the server reads is declared in SKILL.md metadata", () => {

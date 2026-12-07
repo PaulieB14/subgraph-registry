@@ -55,8 +55,13 @@ PKG=$(node -p "require('./package.json').version")
 SRV=$(node -p "require('./server.json').version")
 PIN=$(grep -oE 'subgraph-registry-mcp@[0-9]+\.[0-9]+\.[0-9]+' SKILL.md | head -1 | sed 's/.*@//')
 NPX=$(node -e "import('./src/index.js').then(m=>console.log(m.PINNED_NPX_PACKAGE.split('@')[1]))")
-if [ "$PKG" != "$SRV" ] || [ "$PKG" != "$PIN" ] || [ "$PKG" != "$NPX" ]; then
-  echo "::error::version pins disagree: package=$PKG server=$SRV SKILL=$PIN PINNED_NPX_PACKAGE=$NPX" >&2
+MCP=$(node -p "require('./mcp.json').mcpServers['subgraph-registry'].args.find(a => String(a).startsWith('subgraph-registry-mcp@')).split('@')[1]")
+if [ "$PKG" != "$SRV" ] || [ "$PKG" != "$PIN" ] || [ "$PKG" != "$NPX" ] || [ "$PKG" != "$MCP" ]; then
+  echo "::error::version pins disagree: package=$PKG server=$SRV SKILL=$PIN PINNED_NPX_PACKAGE=$NPX mcp.json=$MCP" >&2
+  exit 1
+fi
+if ! cmp -s SKILL.md skills/subgraph-registry/SKILL.md; then
+  echo "::error::skills/subgraph-registry/SKILL.md drifted from root SKILL.md" >&2
   exit 1
 fi
 

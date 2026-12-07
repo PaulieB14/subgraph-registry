@@ -10,7 +10,7 @@ The bundled snapshot contains **15,452 classified subgraph records**. It is not 
 
 ## Start here: agents and MCP users
 
-Share the canonical [SKILL.md](SKILL.md) for the complete agent workflow.
+Share the canonical [SKILL.md](SKILL.md) for the complete agent workflow. Scanners that only look under `skills/` read the same bytes at [skills/subgraph-registry/SKILL.md](skills/subgraph-registry/SKILL.md); CI fails if the two copies differ. The published stdio launch for this release, with `THE_GRAPH_STUDIO_API_KEY` left as an env placeholder, is [mcp.json](mcp.json).
 
 1. **Connect a pinned, published release** (Node 20 is CI-tested):
 
@@ -110,7 +110,8 @@ dry run. No runtime behaviour changed.
   newest-first/TVL ordering. A key with `validate_schema:true` still confirms
   fields live.
 - The scheduled registry update now also re-pins the literal npx package in
-  `src/index.js` and README, so the pinned config example matches the release.
+  `src/index.js`, README, `mcp.json`, and both `SKILL.md` copies, so the pinned
+  config example matches the release.
 
 ### What 0.13.2 adds
 
