@@ -68,6 +68,44 @@ jobs:
             data/models
           key: embedding-models-${{ hashFiles('python/requirements.txt') }}-v1
 
+      - name: Preflight publish credentials (before any version bump reaches main)
+        # Run 48835256140 (2026-12-11) pushed the 0.13.8 bump to main and only then
+        # failed "Publish to npm" (E404 on PUT, expired NPM_TOKEN), so main pinned a
+        # version npm did not have and ClawHub was skipped. Check both publishing
+        # credentials FIRST: if either is missing or rejected, fail here, before the
+        # crawl, bump, commit or push, so main never gets ahead of npm/ClawHub.
+        # Skipped on dry runs, which never commit or publish. Only usernames are
+        # printed; tokens/config are never echoed.
+        if: ${{ !inputs.dry_run }}
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          CLAWHUB_CONFIG_JSON: ${{ secrets.CLAWHUB_CONFIG_JSON }}
+        run: |
+          fail=0
+          if [ -z "$NPM_TOKEN" ]; then
+            echo "::error::NPM_TOKEN secret is missing; refusing to bump/push a version that could not be published"
+            fail=1
+          elif ! npm whoami --registry=https://registry.npmjs.org; then
+            echo "::error::npm whoami rejected NPM_TOKEN (expired, revoked or invalid); refusing to bump/push a version that could not be published"
+            fail=1
+          fi
+          if [ -z "$CLAWHUB_CONFIG_JSON" ]; then
+            echo "::error::CLAWHUB_CONFIG_JSON secret is missing; refusing to bump/push a version that could not be published to ClawHub"
+            fail=1
+          else
+            CFG="$RUNNER_TEMP/clawhub-preflight-config.json"
+            umask 077
+            printf '%s' "$CLAWHUB_CONFIG_JSON" > "$CFG"
+            if ! CLAWHUB_CONFIG_PATH="$CFG" npx -y clawhub@0.23 whoami; then
+              echo "::error::ClawHub whoami failed (invalid/expired config or ClawHub unavailable); refusing to bump/push a version that could not be published to ClawHub"
+              fail=1
+            fi
+            rm -f "$CFG"
+          fi
+          unset CLAWHUB_CONFIG_JSON
+          exit "$fail"
+
       - name: Run registry sync (${{ inputs.mode || 'incremental' }})
         working-directory: python
         env:
@@ -272,27 +310,49 @@ jobs:
           echo "new_version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
 
       - name: Publish to npm
-        # Only runs when (a) the commit step actually pushed a new DB/hash/version
-        # and (b) the NPM_TOKEN secret is configured in the repo.
-        # If NPM_TOKEN is unset the step is skipped cleanly — manual publish remains
-        # an option. To enable: add NPM_TOKEN repo secret in Settings → Secrets → Actions.
-        if: steps.commit.outputs.committed == 'true' && env.NPM_TOKEN != ''
+        # Runs only when the commit step actually pushed a new DB/hash/version.
+        # A missing NPM_TOKEN no longer skips silently: the preflight step above
+        # already failed the run before the commit, and this step fails too if the
+        # secret disappears mid-run, so a pushed bump can't quietly stay unpublished.
+        if: steps.commit.outputs.committed == 'true'
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           NEW_VER="${{ steps.commit.outputs.new_version }}"
+          if [ -z "$NPM_TOKEN" ]; then
+            echo "::error::NPM_TOKEN is missing; subgraph-registry-mcp@${NEW_VER} is committed on main but NOT published"
+            exit 1
+          fi
           echo "publishing subgraph-registry-mcp@${NEW_VER}"
           # `--access public` is required for first publish of a scoped package
           # and harmless for unscoped; safest to always pass.
-          # `|| true` if the version already exists on registry (e.g. workflow
-          # retried after a partial failure) — we don't want to fail the whole
-          # workflow on a duplicate publish attempt.
           if npm view "subgraph-registry-mcp@${NEW_VER}" version >/dev/null 2>&1; then
             echo "version ${NEW_VER} already on registry; skipping publish"
             exit 0
           fi
           npm publish --access public
+          # Confirm the upload is visible. npm can take a few minutes to index the
+          # ~53 MB tarball, so poll the read-only `npm view` on E404 only (bounded
+          # to ~5 minutes). `npm publish` above is never retried.
+          LOCAL_INT=$(npm pack --dry-run --ignore-scripts --json | node -p "JSON.parse(require('fs').readFileSync(0,'utf8'))[0].integrity")
+          delay=5; waited=0
+          for i in $(seq 1 13); do
+            if REMOTE_INT=$(npm view "subgraph-registry-mcp@${NEW_VER}" dist.integrity 2>/dev/null) && [ -n "$REMOTE_INT" ]; then
+              if [ "$REMOTE_INT" = "$LOCAL_INT" ]; then
+                echo "verified subgraph-registry-mcp@${NEW_VER} on npm (integrity matches)"
+                exit 0
+              fi
+              echo "::error::npm serves subgraph-registry-mcp@${NEW_VER} with DIFFERENT integrity than this commit; inspect manually"
+              exit 1
+            fi
+            if [ "$i" -lt 13 ]; then
+              echo "npm view ${NEW_VER} not visible yet (check $i/13); retrying in ${delay}s"
+              sleep "$delay"; waited=$((waited + delay)); delay=$(( delay * 2 )); [ "$delay" -gt 30 ] && delay=30
+            fi
+          done
+          echo "::error::subgraph-registry-mcp@${NEW_VER} still not visible on npm after ~${waited}s; it may still be indexing. Do not republish blindly; check npm view first."
+          exit 1
 
       - name: Publish to ClawHub
         # Pin to clawhub@0.23 (the current CLI line). The ClawHub *server*
@@ -312,11 +372,16 @@ jobs:
         #   npm view clawhub time --json | grep 0.23
         # Fixed by excluding the 22MB ONNX model in .clawhubignore; the skill is
         # instruction-only and both the model and registry.db reach users via npm.
-        if: steps.commit.outputs.committed == 'true' && env.CLAWHUB_CONFIG_JSON != ''
+        # Missing config fails instead of silently skipping (see npm step above).
+        if: steps.commit.outputs.committed == 'true'
         env:
           CLAWHUB_CONFIG_JSON: ${{ secrets.CLAWHUB_CONFIG_JSON }}
         run: |
           NEW_VER="${{ steps.commit.outputs.new_version }}"
+          if [ -z "$CLAWHUB_CONFIG_JSON" ]; then
+            echo "::error::CLAWHUB_CONFIG_JSON is missing; subgraph-registry@${NEW_VER} is committed on main but NOT uploaded to ClawHub"
+            exit 1
+          fi
           CFG="$RUNNER_TEMP/clawhub-config.json"
           printf '%s' "$CLAWHUB_CONFIG_JSON" > "$CFG"
           chmod 600 "$CFG"

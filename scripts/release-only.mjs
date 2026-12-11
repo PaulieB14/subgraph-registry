@@ -39,6 +39,41 @@ export function command(bin, args) {
   if (r.error) throw r.error;
   return { status: r.status, stdout: r.stdout || "", stderr: r.stderr || "" };
 }
+function errorCode(r) {
+  let code;
+  try { code = JSON.parse(r.stdout).error?.code; } catch { /* fall back to text */ }
+  return code || (r.stderr + r.stdout).match(/\b(E401|E403|E404|EOTP|ENEEDAUTH)\b/)?.[1];
+}
+// npm can take a few minutes to index a large (~53 MB) upload, so the very next
+// `npm view <pkg>@<ver>` may answer E404 even though `npm publish` succeeded
+// (publish-only run 48852218318: 0.13.8 appeared about 3 minutes later). Poll the
+// read-only verification with bounded backoff. Only E404 is retried, only here:
+// `npm publish` itself is still issued exactly once and never retried.
+export const POST_PUBLISH_POLL = { attempts: 13, initialDelayMs: 5_000, maxDelayMs: 30_000 };
+const sleepSync = (ms) => { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); };
+export function verifyPublishedIntegrity(m, args, run = command, poll = {}) {
+  const { attempts, initialDelayMs, maxDelayMs, sleep = sleepSync, log = console.log } = { ...POST_PUBLISH_POLL, ...poll };
+  let delay = initialDelayMs, waited = 0;
+  for (let attempt = 1; ; attempt++) {
+    const r = run("npm", args);
+    if (r.status === 0) {
+      let integrity;
+      try { integrity = JSON.parse(r.stdout); } catch { /* handled below */ }
+      check(integrity === m.integrity, "npm post-publish integrity verification failed; inspect before retry");
+      return;
+    }
+    const code = errorCode(r);
+    check(code === "E404", `npm post-publish verification failed (exit ${r.status}${code ? `, ${code}` : ""}); inspect before retry; no automatic publish retry`);
+    if (attempt >= attempts) {
+      throw new Error(`npm post-publish verification still E404 after ${attempt} checks over ${Math.round(waited / 1000)}s; ` +
+        `${PACKAGE}@${m.version} may still be indexing. Do NOT republish: re-check with npm view later; no automatic publish retry`);
+    }
+    log(`npm post-publish verification: ${PACKAGE}@${m.version} not indexed yet (E404, check ${attempt}/${attempts}); retrying in ${delay / 1000}s`);
+    sleep(delay);
+    waited += delay;
+    delay = Math.min(delay * 2, maxDelayMs);
+  }
+}
 function required(bin, args, run = command) {
   const r = run(bin, args);
   const safeCode = (r.stderr + r.stdout).match(/\b(E401|E403|E404|EOTP|ENEEDAUTH)\b/)?.[1];
@@ -133,7 +168,7 @@ export function newerThan(version, previous) {
   for (let i = 0; i < 3; i++) { if (a[i] !== b[i]) return a[i] > b[i]; }
   return false;
 }
-export function npmRelease(m, out, run = command) {
+export function npmRelease(m, out, run = command, poll = {}) {
   const args = ["view", `${PACKAGE}@${m.version}`, "dist.integrity", "--json", "--registry=https://registry.npmjs.org"];
   const before = run("npm", args);
   if (before.status === 0) {
@@ -146,7 +181,7 @@ export function npmRelease(m, out, run = command) {
   const latest = JSON.parse(required("npm", ["view", PACKAGE, "dist-tags.latest", "--json", "--registry=https://registry.npmjs.org"], run));
   check(newerThan(m.version, latest), "Refusing to downgrade or replace npm latest");
   required("npm", ["publish", join(out, m.filename), "--ignore-scripts", "--access", "public", "--registry=https://registry.npmjs.org"], run);
-  check(JSON.parse(required("npm", args, run)) === m.integrity, "npm post-publish integrity verification failed; inspect before retry");
+  verifyPublishedIntegrity(m, args, run, poll);
   return "published_verified";
 }
 export function clawRelease(m, out, bin, run = command, onUpload = () => {}) {

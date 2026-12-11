@@ -6,7 +6,7 @@ import { join, dirname } from "node:path";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { assertContext, newerThan, sameFiles, prepare, verify, npmRelease, clawRelease,
-  NPM_FILES, SKILL_FILES, PACKAGE, SLUG } from "../scripts/release-only.mjs";
+  NPM_FILES, SKILL_FILES, PACKAGE, SLUG, POST_PUBLISH_POLL } from "../scripts/release-only.mjs";
 
 const sha = "a".repeat(40), version = "0.11.0";
 const env = { GITHUB_ACTIONS: "true", GITHUB_EVENT_NAME: "workflow_dispatch", GITHUB_REF: "refs/heads/main",
@@ -158,4 +158,50 @@ test("prepare and verify real npm pack with strict allowlists, version/hash pins
     put("package.json", JSON.stringify({ name: PACKAGE, version, files: [...NPM_FILES, "src/unexpected.js"] }));
     assert.throws(() => prepare(root, join(temp, "unexpected"), version, sha, run), /unexpected/);
   } finally { rmSync(temp, { recursive: true, force: true }); }
+});
+
+test("post-publish npm verification polls through transient E404 and never republishes", () => {
+  const sleeps = [], logs = [];
+  const poll = { sleep: (ms) => sleeps.push(ms), log: (m) => logs.push(m) };
+  const s = sequence([missingNpm, ok("0.10.16"), ok({}), missingNpm, missingNpm,
+    { status: 1, stdout: "", stderr: "npm error code E404\nnpm error 404 Not Found" }, ok(manifest.integrity)]);
+  assert.equal(npmRelease(manifest, "/public", s.run, poll), "published_verified");
+  assert.equal(s.calls.filter((c) => c.args[0] === "publish").length, 1);
+  assert.equal(s.calls.filter((c) => c.args[0] === "view" && c.args[1].includes("@")).length, 5);
+  assert.deepEqual(sleeps, [5_000, 10_000, 20_000]);
+  assert.equal(logs.length, 3);
+  assert.equal(s.calls.length, 7);
+});
+
+test("post-publish npm verification fails immediately on non-404 errors or mismatched bytes", () => {
+  for (const code of ["E401", "E403", "E500"]) {
+    const sleeps = [];
+    const s = sequence([missingNpm, ok("0.10.16"), ok({}), { ...missingNpm, stdout: JSON.stringify({ error: { code } }) }]);
+    assert.throws(() => npmRelease(manifest, "/public", s.run, { sleep: (ms) => sleeps.push(ms), log: () => {} }),
+      new RegExp(`post-publish verification failed .*${code}`));
+    assert.deepEqual(sleeps, []);
+    assert.equal(s.calls.length, 4);
+    assert.equal(s.calls.filter((c) => c.args[0] === "publish").length, 1);
+  }
+  const network = sequence([missingNpm, ok("0.10.16"), ok({}), { status: 1, stdout: "", stderr: "npm error network timeout" }]);
+  assert.throws(() => npmRelease(manifest, "/public", network.run, { sleep: () => assert.fail("must not sleep"), log: () => {} }), /post-publish/);
+  const sleeps = [];
+  const wrong = sequence([missingNpm, ok("0.10.16"), ok({}), missingNpm, ok("sha512-wrong")]);
+  assert.throws(() => npmRelease(manifest, "/public", wrong.run, { sleep: (ms) => sleeps.push(ms), log: () => {} }), /DIFFERENT|integrity/);
+  assert.deepEqual(sleeps, [5_000]);
+  assert.equal(wrong.calls.filter((c) => c.args[0] === "publish").length, 1);
+});
+
+test("post-publish npm verification times out cleanly after bounded E404 polling", () => {
+  const sleeps = [];
+  const { attempts } = POST_PUBLISH_POLL;
+  const s = sequence([missingNpm, ok("0.10.16"), ok({}), ...Array.from({ length: attempts }, () => missingNpm)]);
+  assert.throws(() => npmRelease(manifest, "/public", s.run, { sleep: (ms) => sleeps.push(ms), log: () => {} }),
+    /still E404 after 13 checks.*Do NOT republish/);
+  assert.equal(sleeps.length, attempts - 1);
+  assert.ok(sleeps.every((ms) => ms <= POST_PUBLISH_POLL.maxDelayMs));
+  const total = sleeps.reduce((a, b) => a + b, 0);
+  assert.ok(total >= 3 * 60_000 && total <= 7 * 60_000, `bounded wait ${total}ms`);
+  assert.equal(s.calls.filter((c) => c.args[0] === "publish").length, 1);
+  assert.equal(s.calls.length, 3 + attempts);
 });
