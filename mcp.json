@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "subgraph-registry-mcp@0.13.7"
+        "subgraph-registry-mcp@0.13.8"
       ],
       "env": {
         "THE_GRAPH_STUDIO_API_KEY": "${env:THE_GRAPH_STUDIO_API_KEY}"
