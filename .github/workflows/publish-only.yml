@@ -92,7 +92,7 @@ jobs:
     needs: validate
     if: inputs.publish_npm
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20   # includes up to ~5 min of post-publish npm indexing polls
     steps:
       - uses: actions/checkout@v4
         with:
