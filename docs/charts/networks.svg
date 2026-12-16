@@ -3,38 +3,38 @@
 <text x="300.0" y="26" text-anchor="middle" fill="#e8eaed" font-size="15" font-weight="600">Subgraphs by Network</text>
 <text x="102" y="55.0" text-anchor="end" fill="#7b8394" font-size="11">Mainnet</text>
 <rect x="110" y="40" width="460.0" height="22" rx="4" fill="#3b82f6" opacity="0.85"/>
-<text x="576.0" y="55.0" fill="#e8eaed" font-size="11">2,528</text>
+<text x="576.0" y="55.0" fill="#e8eaed" font-size="11">2,530</text>
 <text x="102" y="83.0" text-anchor="end" fill="#7b8394" font-size="11">Base</text>
-<rect x="110" y="68" width="341.4" height="22" rx="4" fill="#8b5cf6" opacity="0.85"/>
-<text x="457.36075949367086" y="83.0" fill="#e8eaed" font-size="11">1,876</text>
+<rect x="110" y="68" width="341.6" height="22" rx="4" fill="#8b5cf6" opacity="0.85"/>
+<text x="457.6363636363637" y="83.0" fill="#e8eaed" font-size="11">1,879</text>
 <text x="102" y="111.0" text-anchor="end" fill="#7b8394" font-size="11">Bsc</text>
-<rect x="110" y="96" width="313.3" height="22" rx="4" fill="#06b6d4" opacity="0.85"/>
-<text x="429.3386075949367" y="111.0" fill="#e8eaed" font-size="11">1,722</text>
+<rect x="110" y="96" width="313.5" height="22" rx="4" fill="#06b6d4" opacity="0.85"/>
+<text x="429.45454545454544" y="111.0" fill="#e8eaed" font-size="11">1,724</text>
 <text x="102" y="139.0" text-anchor="end" fill="#7b8394" font-size="11">Arbitrum One</text>
-<rect x="110" y="124" width="266.4" height="22" rx="4" fill="#f59e0b" opacity="0.85"/>
-<text x="382.3924050632911" y="139.0" fill="#e8eaed" font-size="11">1,464</text>
+<rect x="110" y="124" width="266.7" height="22" rx="4" fill="#f59e0b" opacity="0.85"/>
+<text x="382.72727272727275" y="139.0" fill="#e8eaed" font-size="11">1,467</text>
 <text x="102" y="167.0" text-anchor="end" fill="#7b8394" font-size="11">Matic</text>
-<rect x="110" y="152" width="241.5" height="22" rx="4" fill="#10b981" opacity="0.85"/>
-<text x="357.46360759493666" y="167.0" fill="#e8eaed" font-size="11">1,327</text>
+<rect x="110" y="152" width="241.6" height="22" rx="4" fill="#10b981" opacity="0.85"/>
+<text x="357.6363636363636" y="167.0" fill="#e8eaed" font-size="11">1,329</text>
 <text x="102" y="195.0" text-anchor="end" fill="#7b8394" font-size="11">Optimism</text>
-<rect x="110" y="180" width="107.0" height="22" rx="4" fill="#ec4899" opacity="0.85"/>
-<text x="222.99367088607596" y="195.0" fill="#e8eaed" font-size="11">588</text>
+<rect x="110" y="180" width="106.9" height="22" rx="4" fill="#ec4899" opacity="0.85"/>
+<text x="222.9090909090909" y="195.0" fill="#e8eaed" font-size="11">588</text>
 <text x="102" y="223.0" text-anchor="end" fill="#7b8394" font-size="11">Sepolia</text>
-<rect x="110" y="208" width="103.7" height="22" rx="4" fill="#f97316" opacity="0.85"/>
-<text x="219.71835443037975" y="223.0" fill="#e8eaed" font-size="11">570</text>
+<rect x="110" y="208" width="103.6" height="22" rx="4" fill="#f97316" opacity="0.85"/>
+<text x="219.63636363636363" y="223.0" fill="#e8eaed" font-size="11">570</text>
 <text x="102" y="251.0" text-anchor="end" fill="#7b8394" font-size="11">Avalanche</text>
-<rect x="110" y="236" width="83.5" height="22" rx="4" fill="#6366f1" opacity="0.85"/>
-<text x="199.52056962025318" y="251.0" fill="#e8eaed" font-size="11">459</text>
+<rect x="110" y="236" width="83.6" height="22" rx="4" fill="#6366f1" opacity="0.85"/>
+<text x="199.63636363636363" y="251.0" fill="#e8eaed" font-size="11">460</text>
 <text x="102" y="279.0" text-anchor="end" fill="#7b8394" font-size="11">Zksync Era</text>
 <rect x="110" y="264" width="68.2" height="22" rx="4" fill="#ef4444" opacity="0.85"/>
-<text x="184.2357594936709" y="279.0" fill="#e8eaed" font-size="11">375</text>
+<text x="184.1818181818182" y="279.0" fill="#e8eaed" font-size="11">375</text>
 <text x="102" y="307.0" text-anchor="end" fill="#7b8394" font-size="11">Linea</text>
 <rect x="110" y="292" width="58.4" height="22" rx="4" fill="#14b8a6" opacity="0.85"/>
-<text x="174.40981012658227" y="307.0" fill="#e8eaed" font-size="11">321</text>
+<text x="174.36363636363637" y="307.0" fill="#e8eaed" font-size="11">321</text>
 <text x="102" y="335.0" text-anchor="end" fill="#7b8394" font-size="11">Base Sepolia</text>
-<rect x="110" y="320" width="55.1" height="22" rx="4" fill="#a855f7" opacity="0.85"/>
-<text x="171.13449367088606" y="335.0" fill="#e8eaed" font-size="11">303</text>
+<rect x="110" y="320" width="55.3" height="22" rx="4" fill="#a855f7" opacity="0.85"/>
+<text x="171.27272727272728" y="335.0" fill="#e8eaed" font-size="11">304</text>
 <text x="102" y="363.0" text-anchor="end" fill="#7b8394" font-size="11">Gnosis</text>
-<rect x="110" y="348" width="52.6" height="22" rx="4" fill="#84cc16" opacity="0.85"/>
-<text x="168.5870253164557" y="363.0" fill="#e8eaed" font-size="11">289</text>
+<rect x="110" y="348" width="52.5" height="22" rx="4" fill="#84cc16" opacity="0.85"/>
+<text x="168.54545454545456" y="363.0" fill="#e8eaed" font-size="11">289</text>
 </svg>

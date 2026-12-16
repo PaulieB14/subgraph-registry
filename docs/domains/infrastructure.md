@@ -1,43 +1,43 @@
 ---
 domain: infrastructure
-count: 1261
+count: 1267
 percentage: 8.1
-updated: 2026-12-11
+updated: 2026-12-16
 ---
 
 # Infrastructure Subgraphs
 
-**1,261** subgraphs (8.1% of registry)
+**1,267** subgraphs (8.1% of registry)
 
 ## Top Subgraphs by Reliability
 
 | Name | Network | Protocol | Reliability | 30d Queries |
 |------|---------|----------|-------------|-------------|
-| streamr | matic | staking | 0.91 | 6,011,757 |
-| Graph Network Arbitrum | arbitrum-one | staking | 0.91 | 17,220,626 |
-| Graph Network Arbitrum - Horizon Temp | arbitrum-one | staking | 0.91 | 8,228,591 |
-| Graph TAP Arbitrum One | arbitrum-one | general | 0.88 | 427,932 |
-| Request Payments Mainnet | mainnet | dex | 0.85 | 3,520,611 |
-| Request Payments Base | base | dex | 0.85 | 2,523,342 |
-| Request Payments Sepolia | sepolia | dex | 0.84 | 1,548,593 |
-| Request Payments Arbitrum One | arbitrum-one | dex | 0.84 | 1,772,870 |
-| Request Payments Optimism | optimism | dex | 0.84 | 2,305,387 |
-| Request Payments BSC | bsc | dex | 0.83 | 1,771,701 |
-| Request Payments Matic | matic | dex | 0.83 | 1,070,854 |
-| Request Payments Avalanche | avalanche | dex | 0.80 | 1,031,726 |
-| pepe2 | arbitrum-one | staking | 0.80 | 145,986 |
-| Graph Network Ethereum | mainnet | staking | 0.80 | 902,094 |
-| Graph Billing Arbitrum | arbitrum-one | general | 0.80 | 501,515 |
-| Polygon Root Subgraph | mainnet | staking | 0.79 | 42,732 |
-| Request Payments xDAI | gnosis | dex | 0.78 | 702,109 |
-| Ethereum Blocks | mainnet | general | 0.78 | 1,068,070 |
-| Marlin-Staking-Staging | arbitrum-one | staking | 0.78 | 784,843 |
-| Request Payments Celo | celo | dex | 0.77 | 547,624 |
-| Request Payments Sonic | sonic | dex | 0.77 | 513,710 |
-| Base Blocks | base | general | 0.76 | 333,789 |
-| Polygon Optimistic Oracle | matic | options | 0.75 | 252,405 |
-| base-jiffyscan | base | staking | 0.74 | 93,908 |
-| etherfi-phase-phase2 | mainnet | staking | 0.74 | 16,887 |
+| Graph Network Arbitrum | arbitrum-one | staking | 0.92 | 20,491,377 |
+| streamr | matic | staking | 0.91 | 5,933,530 |
+| Graph Network Arbitrum - Horizon Temp | arbitrum-one | staking | 0.91 | 6,832,601 |
+| Graph TAP Arbitrum One | arbitrum-one | general | 0.88 | 442,834 |
+| Request Payments Mainnet | mainnet | dex | 0.85 | 2,366,437 |
+| Request Payments Base | base | dex | 0.84 | 1,713,108 |
+| Request Payments Arbitrum One | arbitrum-one | dex | 0.84 | 1,459,504 |
+| Request Payments Sepolia | sepolia | dex | 0.83 | 839,917 |
+| Request Payments BSC | bsc | dex | 0.83 | 1,459,359 |
+| Request Payments Optimism | optimism | dex | 0.83 | 1,493,036 |
+| Request Payments Matic | matic | dex | 0.83 | 793,230 |
+| pepe2 | arbitrum-one | staking | 0.80 | 146,069 |
+| Request Payments Avalanche | avalanche | dex | 0.80 | 761,052 |
+| Graph Network Ethereum | mainnet | staking | 0.80 | 917,938 |
+| Graph Billing Arbitrum | arbitrum-one | general | 0.79 | 478,190 |
+| Polygon Root Subgraph | mainnet | staking | 0.79 | 42,970 |
+| Request Payments xDAI | gnosis | dex | 0.78 | 698,312 |
+| Ethereum Blocks | mainnet | general | 0.78 | 1,086,330 |
+| Marlin-Staking-Staging | arbitrum-one | staking | 0.78 | 772,566 |
+| Request Payments Celo | celo | dex | 0.77 | 542,874 |
+| Request Payments Sonic | sonic | dex | 0.77 | 514,196 |
+| Base Blocks | base | general | 0.76 | 294,570 |
+| Polygon Optimistic Oracle | matic | options | 0.74 | 126,524 |
+| base-jiffyscan | base | staking | 0.74 | 88,972 |
+| etherfi-phase-phase2 | mainnet | staking | 0.74 | 20,033 |
 
 ## Query This Domain
 

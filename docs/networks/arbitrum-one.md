@@ -1,43 +1,43 @@
 ---
 network: arbitrum-one
-count: 1464
+count: 1467
 percentage: 9.4
-updated: 2026-12-11
+updated: 2026-12-16
 ---
 
 # Arbitrum Subgraphs
 
-**1,464** subgraphs (9.4% of registry)
+**1,467** subgraphs (9.4% of registry)
 
 ## Top Subgraphs by Reliability
 
 | Name | Domain | Protocol | Reliability | 30d Queries |
 |------|--------|----------|-------------|-------------|
-| Graph Network Arbitrum | infrastructure | staking | 0.91 | 17,220,626 |
-| Graph Network Arbitrum - Horizon Temp | infrastructure | staking | 0.91 | 8,228,591 |
-| Arbitrum Minimal | defi | dex | 0.91 | 1,621,296 |
-| Graph TAP Arbitrum One | infrastructure | general | 0.88 | 427,932 |
-| uniswap-v3-arbitrum | defi | dex | 0.87 | 158,506 |
-| camelot-amm-v3 | defi | dex | 0.86 | 193,258 |
-| Protocol V3 Arbitrum | defi | lending | 0.85 | 1,780,779 |
-| Request Payments Arbitrum One | infrastructure | dex | 0.84 | 1,772,870 |
-| Uniswap V3 Arbitrum | defi | dex | 0.83 | 485,473 |
-| sofa arbitrum opt | defi | lending | 0.83 | 1,972,283 |
-| Arbitrum One Blocks | analytics | dex | 0.82 | 721,474 |
-| Uniswap V3 Arbitrum | defi | dex | 0.82 | 2,352,795 |
-| Arbitrum Exchange | defi | dex | 0.81 | 986,351 |
-| pepe2 | infrastructure | staking | 0.80 | 145,986 |
-| Compoundor Arbitrum | analytics | lending | 0.80 | 381,946 |
-| Graph Billing Arbitrum | infrastructure | general | 0.80 | 501,515 |
-| Balancer Arbitrum V2 | defi | dex | 0.80 | 264,139 |
-| Enzyme Core Arbitrum | defi | staking | 0.79 | 1,138,889 |
-| uniswap-v4-arbitrum | defi | dex | 0.79 | 541,191 |
-| Sushiswap Arbitrum | defi | dex | 0.79 | 384,556 |
-| Marlin-Staking-Staging | infrastructure | staking | 0.78 | 784,843 |
-| camelot-amm | defi | dex | 0.78 | 68,011 |
-| Aave V3 Arbitrum | defi | lending | 0.77 | 1,307,155 |
-| WOOFi Arbitrum | analytics | dex | 0.77 | 398,368 |
-| V2 Arbitrum | defi | dex | 0.77 | 675,959 |
+| Graph Network Arbitrum | infrastructure | staking | 0.92 | 20,491,377 |
+| Graph Network Arbitrum - Horizon Temp | infrastructure | staking | 0.91 | 6,832,601 |
+| Arbitrum Minimal | defi | dex | 0.91 | 1,601,692 |
+| Graph TAP Arbitrum One | infrastructure | general | 0.88 | 442,834 |
+| uniswap-v3-arbitrum | defi | dex | 0.87 | 155,669 |
+| camelot-amm-v3 | defi | dex | 0.86 | 190,256 |
+| Protocol V3 Arbitrum | defi | lending | 0.85 | 1,472,873 |
+| Request Payments Arbitrum One | infrastructure | dex | 0.84 | 1,459,504 |
+| sofa arbitrum opt | defi | lending | 0.84 | 2,313,435 |
+| Uniswap V3 Arbitrum | defi | dex | 0.83 | 479,559 |
+| Arbitrum One Blocks | analytics | dex | 0.82 | 737,278 |
+| Uniswap V3 Arbitrum | defi | dex | 0.82 | 2,341,768 |
+| Arbitrum Exchange | defi | dex | 0.81 | 945,688 |
+| pepe2 | infrastructure | staking | 0.80 | 146,069 |
+| Compoundor Arbitrum | analytics | lending | 0.80 | 393,207 |
+| Balancer Arbitrum V2 | defi | dex | 0.80 | 269,809 |
+| Graph Billing Arbitrum | infrastructure | general | 0.79 | 478,190 |
+| Enzyme Core Arbitrum | defi | staking | 0.79 | 1,129,882 |
+| uniswap-v4-arbitrum | defi | dex | 0.79 | 542,422 |
+| Sushiswap Arbitrum | defi | dex | 0.79 | 384,586 |
+| Aave V3 Arbitrum | defi | lending | 0.78 | 1,446,154 |
+| Marlin-Staking-Staging | infrastructure | staking | 0.78 | 772,566 |
+| camelot-amm | defi | dex | 0.78 | 67,443 |
+| V2 Arbitrum | defi | dex | 0.77 | 694,368 |
+| WOOFi Arbitrum | analytics | dex | 0.77 | 274,358 |
 
 ## Query This Network
 

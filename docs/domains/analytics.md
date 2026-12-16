@@ -2,7 +2,7 @@
 domain: analytics
 count: 762
 percentage: 4.9
-updated: 2026-12-11
+updated: 2026-12-16
 ---
 
 # Analytics Subgraphs
@@ -13,31 +13,31 @@ updated: 2026-12-11
 
 | Name | Network | Protocol | Reliability | 30d Queries |
 |------|---------|----------|-------------|-------------|
-| Gnosis Blocks | gnosis | general | 0.83 | 499,136 |
-| Arbitrum One Blocks | arbitrum-one | dex | 0.82 | 721,474 |
-| Ethereum Blocks | mainnet | dex | 0.80 | 443,518 |
-| Compoundor Polygon | matic | lending | 0.80 | 225,790 |
-| Compoundor Base | base | lending | 0.80 | 712,031 |
-| Compoundor Arbitrum | arbitrum-one | lending | 0.80 | 381,946 |
-| Compoundor Mainnet | mainnet | lending | 0.78 | 277,533 |
-| Compoundor Optimism | optimism | lending | 0.78 | 191,379 |
-| holiverse-analytics | matic | dex | 0.78 | 1,080,825 |
-| maticblocks | matic | dex | 0.78 | 13,902 |
-| WOOFi Arbitrum | arbitrum-one | dex | 0.77 | 398,368 |
-| Compoundor BNB | bsc | lending | 0.77 | 230,292 |
-| orizon | bsc | staking | 0.75 | 178,742 |
-| Connext Mainnet | mainnet | bridge | 0.75 | 2,166 |
-| fna-metrcis2 | bsc | staking | 0.74 | 99,269 |
-| WOOFi Sonic Staging | sonic | dex | 0.73 | 376,994 |
-| WOOFi Optimism Testing | optimism | dex | 0.73 | 400,616 |
-| WOOFi Base | base | dex | 0.73 | 397,664 |
-| WOOFi Linea | linea | dex | 0.72 | 373,669 |
-| WOOFi Polygon | matic | dex | 0.71 | 399,218 |
-| Orbs TWAP - BSC | bsc | general | 0.71 | 260,846 |
-| WOOFi AVAX | avalanche | dex | 0.70 | 397,832 |
-| Lottery | bsc | dex | 0.70 | 148,128 |
-| Arbitrum Blocks | arbitrum-one | dex | 0.69 | 25,929 |
-| Connext Gnosis | gnosis | bridge | 0.69 | 209 |
+| Gnosis Blocks | gnosis | general | 0.83 | 410,073 |
+| Arbitrum One Blocks | arbitrum-one | dex | 0.82 | 737,278 |
+| Ethereum Blocks | mainnet | dex | 0.81 | 493,841 |
+| Compoundor Polygon | matic | lending | 0.80 | 227,105 |
+| Compoundor Base | base | lending | 0.80 | 739,865 |
+| Compoundor Arbitrum | arbitrum-one | lending | 0.80 | 393,207 |
+| Compoundor Optimism | optimism | lending | 0.78 | 194,695 |
+| Compoundor Mainnet | mainnet | lending | 0.78 | 280,734 |
+| maticblocks | matic | dex | 0.78 | 13,758 |
+| holiverse-analytics | matic | dex | 0.77 | 947,395 |
+| Compoundor BNB | bsc | lending | 0.77 | 230,092 |
+| WOOFi Arbitrum | arbitrum-one | dex | 0.77 | 274,358 |
+| Connext Mainnet | mainnet | bridge | 0.75 | 2,955 |
+| orizon | bsc | staking | 0.75 | 172,040 |
+| fna-metrcis2 | bsc | staking | 0.74 | 83,561 |
+| WOOFi Sonic Staging | sonic | dex | 0.73 | 259,624 |
+| WOOFi Optimism Testing | optimism | dex | 0.72 | 276,664 |
+| WOOFi Base | base | dex | 0.72 | 273,661 |
+| WOOFi Linea | linea | dex | 0.72 | 257,506 |
+| Orbs TWAP - BSC | bsc | general | 0.71 | 274,162 |
+| WOOFi Polygon | matic | dex | 0.71 | 275,222 |
+| Lottery | bsc | dex | 0.70 | 138,027 |
+| WOOFi AVAX | avalanche | dex | 0.70 | 273,823 |
+| Connext Gnosis | gnosis | bridge | 0.69 | 219 |
+| WOOFi BSC | bsc | dex | 0.69 | 266,076 |
 
 ## Query This Domain
 

@@ -1,43 +1,43 @@
 ---
 network: base-sepolia
-count: 303
-percentage: 1.9
-updated: 2026-12-11
+count: 304
+percentage: 2.0
+updated: 2026-12-16
 ---
 
 # Base Sepolia Subgraphs
 
-**303** subgraphs (1.9% of registry)
+**304** subgraphs (2.0% of registry)
 
 ## Top Subgraphs by Reliability
 
 | Name | Domain | Protocol | Reliability | 30d Queries |
 |------|--------|----------|-------------|-------------|
-| ACM-Base-Sepolia | nfts | nft-marketplace | 0.60 | 436,392 |
-| unlock-protocol-base-sepolia | nfts | general | 0.60 | 36,924 |
-| base-sep-jiffy-scan | nfts | staking | 0.57 | 8,779 |
-| Thirdtrade Testnet | defi | dex | 0.54 | 1 |
-| raffl3-testnet | defi | general | 0.53 | 64,167 |
-| nftfn-bitcoin | nfts | perpetuals | 0.51 | 119 |
-| agent0-base-testnet | infrastructure | name-service | 0.48 | 27,203 |
-| nfl-uat | gaming | general | 0.47 | 171,242 |
-| District Aquinas Staging | dao | governance | 0.44 | 126,500 |
-| base-sepolia-v2-thirdfy | defi | yield-aggregator | 0.43 | 5 |
+| ACM-Base-Sepolia | nfts | nft-marketplace | 0.60 | 436,905 |
+| unlock-protocol-base-sepolia | nfts | general | 0.60 | 36,439 |
+| nftfn-bitcoin | nfts | perpetuals | 0.58 | 7,834 |
+| base-sep-jiffy-scan | nfts | staking | 0.55 | 2,047 |
+| Thirdtrade Testnet | defi | dex | 0.55 | 2 |
+| raffl3-testnet | defi | general | 0.53 | 64,228 |
+| agent0-base-testnet | infrastructure | name-service | 0.48 | 26,556 |
+| nfl-uat | gaming | general | 0.47 | 171,438 |
+| District Aquinas Staging | dao | governance | 0.44 | 126,655 |
+| ets-base-sepolia-staging | defi | dex | 0.42 | 35,924 |
 | basepump-testnet | defi | dex | 0.42 | 1 |
+| base-sepolia-v2-thirdfy | defi | yield-aggregator | 0.42 | 3 |
 | soul-referral-program-base-sepolia-testn | defi | general | 0.42 | 17 |
-| ets-base-sepolia-staging | defi | dex | 0.40 | 10,275 |
-| Hats v1 Base Sepolia | gaming | general | 0.40 | 26,204 |
-| ProductMint-Base-Sepolia | nfts | general | 0.39 | 211 |
-| fdf-uat | gaming | general | 0.39 | 171,240 |
-| leveragex-testnet | defi | lending | 0.38 | 69 |
-| bidsmart-testnet | nfts | nft-marketplace | 0.38 | 128,089 |
-| predict | gaming | general | 0.37 | 453 |
-| FootyFI-Testnet | gaming | general | 0.37 | 2 |
+| leveragex-testnet | defi | lending | 0.39 | 134 |
+| Hats v1 Base Sepolia | gaming | general | 0.39 | 20,879 |
+| ProductMint-Base-Sepolia | nfts | general | 0.39 | 193 |
+| fdf-uat | gaming | general | 0.39 | 171,449 |
+| FootyFI-Testnet | gaming | general | 0.38 | 4 |
+| predict | gaming | general | 0.38 | 536 |
 | CreatorBid Sepolia | defi | dex | 0.36 | 3 |
-| oddmaki-base-sepolia | defi | options | 0.36 | 178 |
+| oddmaki-base-sepolia | defi | options | 0.36 | 188 |
 | Clocktower BaseSepolia | identity | general | 0.36 | 64 |
-| spectral-exchange-v2-base-sepolia | defi | dex | 0.35 | 1,083 |
-| base-lets-grow | defi | general | 0.34 | 1 |
+| base-lets-grow | defi | general | 0.35 | 2 |
+| spectral-exchange-v2-base-sepolia | defi | dex | 0.35 | 1,082 |
+| COA SUBGRAPH BASE SEPOLIA V1 | defi | yield-aggregator | 0.34 | 94,441 |
 
 ## Query This Network
 
