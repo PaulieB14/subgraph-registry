@@ -2,7 +2,7 @@
 domain: social
 count: 157
 percentage: 1.0
-updated: 2026-12-16
+updated: 2026-12-21
 ---
 
 # Social Subgraphs
@@ -13,29 +13,29 @@ updated: 2026-12-16
 
 | Name | Network | Protocol | Reliability | 30d Queries |
 |------|---------|----------|-------------|-------------|
-| sepolia-ddocs-comments | sepolia | general | 0.63 | 513,818 |
-| polynetica-prod | matic | general | 0.60 | 2,340 |
-| omen-thumbnailmapping | gnosis | general | 0.56 | 6,209 |
-| Super Accounts | optimism | general | 0.54 | 39 |
-| aemulaV1Base | base | dex | 0.52 | 171,265 |
-| sharx | arbitrum-one | general | 0.47 | 688 |
-| halgraph | base | general | 0.46 | 293,046 |
-| shitpost-bsc | bsc | general | 0.44 | 1,465 |
-| helpinghands10x-mainnet | matic | general | 0.40 | 15,139 |
+| sepolia-ddocs-comments | sepolia | general | 0.63 | 514,813 |
+| omen-thumbnailmapping | gnosis | general | 0.57 | 11,208 |
+| Super Accounts | optimism | general | 0.54 | 36 |
+| aemulaV1Base | base | dex | 0.52 | 171,553 |
+| polynetica-prod | matic | general | 0.49 | 1 |
+| sharx | arbitrum-one | general | 0.47 | 687 |
+| halgraph | base | general | 0.46 | 292,595 |
+| shitpost-bsc | bsc | general | 0.45 | 1,751 |
+| helpinghands10x-mainnet | matic | general | 0.40 | 14,240 |
 | On-Chain Alpha | mainnet | general | 0.40 | 21 |
+| Polymarket Open Interest V2 | matic | lending | 0.37 | 4,655 |
 | profeeds | base | options | 0.36 | — |
-| Polymarket Open Interest V2 | matic | lending | 0.36 | 2,528 |
 | agent-contracts-subgraph | base | staking | 0.36 | 32 |
 | dchan alpha 0 | matic | general | 0.34 | 1 |
 | tr56 | bsc | general | 0.34 | 1 |
-| polymarket-v2-pnl | matic | dex | 0.33 | 104 |
-| router-v3-bsc | bsc | general | 0.33 | 1,403 |
+| polymarket-v2-pnl | matic | dex | 0.34 | 114 |
+| router-v3-bsc | bsc | general | 0.33 | 1,409 |
 | dzy-v2-eth | mainnet | general | 0.32 | — |
 | bonsai-launchpad-base | base | dex | 0.32 | 4 |
 | flipfrog | sepolia | general | 0.29 | 2 |
 | autopilotmarket-v1-sepolia | sepolia | yield-aggregator | 0.28 | 418 |
 | Lens v1 Post Content | matic | dex | 0.26 | 6 |
-| taco-matic | matic | general | 0.24 | 86 |
+| taco-matic | matic | general | 0.24 | 81 |
 | Presale v1 bitdca prod | bsc | general | 0.24 | 1 |
 | autopilotmarket-v-1-bsc | bsc | yield-aggregator | 0.22 | 1 |
 
