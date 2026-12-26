@@ -1,43 +1,43 @@
 ---
 domain: identity
-count: 1071
+count: 1072
 percentage: 6.9
-updated: 2026-12-21
+updated: 2026-12-26
 ---
 
 # Identity Subgraphs
 
-**1,071** subgraphs (6.9% of registry)
+**1,072** subgraphs (6.9% of registry)
 
 ## Top Subgraphs by Reliability
 
 | Name | Network | Protocol | Reliability | 30d Queries |
 |------|---------|----------|-------------|-------------|
-| conditional-tokens-gc | gnosis | name-service | 0.89 | 1,338,094 |
-| ENS | mainnet | name-service | 0.88 | 10,835,562 |
-| LIS_AAVE_PROD | mainnet | lending | 0.81 | 2,582,752 |
-| llens-aggs-base | base | name-service | 0.79 | 3,611,626 |
-| verax-v2-linea | linea | general | 0.79 | 1,618,807 |
-| tracker-v2-base | base | bridge | 0.78 | 889,501 |
-| tracker-v2-ethereum | mainnet | bridge | 0.77 | 1,856,678 |
-| tracker-v2-arbitrum | arbitrum-one | bridge | 0.77 | 1,098,689 |
-| tracker-v2-avalanche | avalanche | bridge | 0.75 | 607,543 |
-| tracker-v2-polygon | matic | bridge | 0.75 | 609,437 |
-| tracker-v2-optimism | optimism | bridge | 0.75 | 602,579 |
-| poh-origin-gnosis | gnosis | bridge | 0.75 | 544,808 |
-| poh-origin-mainnet | mainnet | bridge | 0.73 | 455,346 |
-| astherus-earn-bsc | bsc | bridge | 0.73 | 261,272 |
-| tracker-v2-bsc | bsc | bridge | 0.73 | 432,933 |
-| Realtoken gnosis | gnosis | bridge | 0.72 | 7,456 |
-| LIS_AAVE_DEV | sepolia | lending | 0.72 | 1,258,382 |
-| tracker-v2-unichain | unichain | bridge | 0.72 | 516,416 |
-| LIS_NEW_STAGE | sepolia | general | 0.72 | 1,128,920 |
-| referral-prod | zksync-era | general | 0.68 | 1,024,891 |
-| tracker-v2-linea | linea | bridge | 0.67 | 98,297 |
-| llens-aggs-sonic | sonic | name-service | 0.66 | 1,667,309 |
-| ENS reclaim deposit subgraph | mainnet | name-service | 0.66 | 2,747 |
-| tokens-polygon | matic | name-service | 0.62 | 3,021 |
-| IdentitySubgraph | gnosis | general | 0.62 | 514,915 |
+| conditional-tokens-gc | gnosis | name-service | 0.89 | 949,917 |
+| ENS | mainnet | name-service | 0.88 | 10,230,173 |
+| LIS_AAVE_PROD | mainnet | lending | 0.81 | 2,678,323 |
+| verax-v2-linea | linea | general | 0.79 | 1,619,590 |
+| llens-aggs-base | base | name-service | 0.79 | 2,800,374 |
+| tracker-v2-base | base | bridge | 0.78 | 890,057 |
+| tracker-v2-arbitrum | arbitrum-one | bridge | 0.77 | 1,069,388 |
+| tracker-v2-ethereum | mainnet | bridge | 0.77 | 1,158,600 |
+| tracker-v2-avalanche | avalanche | bridge | 0.75 | 607,357 |
+| tracker-v2-polygon | matic | bridge | 0.75 | 609,263 |
+| tracker-v2-optimism | optimism | bridge | 0.75 | 603,168 |
+| poh-origin-gnosis | gnosis | bridge | 0.75 | 504,396 |
+| astherus-earn-bsc | bsc | bridge | 0.73 | 249,300 |
+| poh-origin-mainnet | mainnet | bridge | 0.73 | 404,785 |
+| tracker-v2-bsc | bsc | bridge | 0.73 | 436,189 |
+| Realtoken gnosis | gnosis | bridge | 0.73 | 8,905 |
+| LIS_AAVE_DEV | sepolia | lending | 0.72 | 1,262,177 |
+| tracker-v2-unichain | unichain | bridge | 0.72 | 516,402 |
+| LIS_NEW_STAGE | sepolia | general | 0.72 | 1,132,806 |
+| referral-prod | zksync-era | general | 0.68 | 1,026,352 |
+| tracker-v2-linea | linea | bridge | 0.67 | 100,189 |
+| llens-aggs-sonic | sonic | name-service | 0.66 | 1,224,335 |
+| ENS reclaim deposit subgraph | mainnet | name-service | 0.66 | 2,756 |
+| Realtoken ethereum | mainnet | bridge | 0.63 | 2,355 |
+| tokens-polygon | matic | name-service | 0.62 | 3,023 |
 
 ## Query This Domain
 

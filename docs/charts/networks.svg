@@ -5,17 +5,17 @@
 <rect x="110" y="40" width="460.0" height="22" rx="4" fill="#3b82f6" opacity="0.85"/>
 <text x="576.0" y="55.0" fill="#e8eaed" font-size="11">2,537</text>
 <text x="102" y="83.0" text-anchor="end" fill="#7b8394" font-size="11">Base</text>
-<rect x="110" y="68" width="341.4" height="22" rx="4" fill="#8b5cf6" opacity="0.85"/>
-<text x="457.418998817501" y="83.0" fill="#e8eaed" font-size="11">1,883</text>
+<rect x="110" y="68" width="342.3" height="22" rx="4" fill="#8b5cf6" opacity="0.85"/>
+<text x="458.3255813953488" y="83.0" fill="#e8eaed" font-size="11">1,888</text>
 <text x="102" y="111.0" text-anchor="end" fill="#7b8394" font-size="11">Bsc</text>
-<rect x="110" y="96" width="312.8" height="22" rx="4" fill="#06b6d4" opacity="0.85"/>
-<text x="428.7709893575089" y="111.0" fill="#e8eaed" font-size="11">1,725</text>
+<rect x="110" y="96" width="313.0" height="22" rx="4" fill="#06b6d4" opacity="0.85"/>
+<text x="428.95230587307844" y="111.0" fill="#e8eaed" font-size="11">1,726</text>
 <text x="102" y="139.0" text-anchor="end" fill="#7b8394" font-size="11">Arbitrum One</text>
-<rect x="110" y="124" width="266.5" height="22" rx="4" fill="#f59e0b" opacity="0.85"/>
-<text x="382.5352778872684" y="139.0" fill="#e8eaed" font-size="11">1,470</text>
+<rect x="110" y="124" width="267.1" height="22" rx="4" fill="#f59e0b" opacity="0.85"/>
+<text x="383.07922743397717" y="139.0" fill="#e8eaed" font-size="11">1,473</text>
 <text x="102" y="167.0" text-anchor="end" fill="#7b8394" font-size="11">Matic</text>
-<rect x="110" y="152" width="241.3" height="22" rx="4" fill="#10b981" opacity="0.85"/>
-<text x="357.33228222309816" y="167.0" fill="#e8eaed" font-size="11">1,331</text>
+<rect x="110" y="152" width="241.7" height="22" rx="4" fill="#10b981" opacity="0.85"/>
+<text x="357.69491525423734" y="167.0" fill="#e8eaed" font-size="11">1,333</text>
 <text x="102" y="195.0" text-anchor="end" fill="#7b8394" font-size="11">Optimism</text>
 <rect x="110" y="180" width="106.6" height="22" rx="4" fill="#ec4899" opacity="0.85"/>
 <text x="222.6141111549074" y="195.0" fill="#e8eaed" font-size="11">588</text>
