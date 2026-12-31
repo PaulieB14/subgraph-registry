@@ -5,8 +5,8 @@
 <rect x="110" y="40" width="460.0" height="22" rx="4" fill="#3b82f6" opacity="0.85"/>
 <text x="576.0" y="55.0" fill="#e8eaed" font-size="11">5,780</text>
 <text x="102" y="83.0" text-anchor="end" fill="#7b8394" font-size="11">Dex</text>
-<rect x="110" y="68" width="356.6" height="22" rx="4" fill="#8b5cf6" opacity="0.85"/>
-<text x="472.6193771626298" y="83.0" fill="#e8eaed" font-size="11">4,481</text>
+<rect x="110" y="68" width="356.8" height="22" rx="4" fill="#8b5cf6" opacity="0.85"/>
+<text x="472.7785467128027" y="83.0" fill="#e8eaed" font-size="11">4,483</text>
 <text x="102" y="111.0" text-anchor="end" fill="#7b8394" font-size="11">Lending</text>
 <rect x="110" y="96" width="120.5" height="22" rx="4" fill="#06b6d4" opacity="0.85"/>
 <text x="236.49134948096886" y="111.0" fill="#e8eaed" font-size="11">1,514</text>
@@ -29,8 +29,8 @@
 <rect x="110" y="264" width="22.7" height="22" rx="4" fill="#ef4444" opacity="0.85"/>
 <text x="138.681660899654" y="279.0" fill="#e8eaed" font-size="11">285</text>
 <text x="102" y="307.0" text-anchor="end" fill="#7b8394" font-size="11">Name Service</text>
-<rect x="110" y="292" width="18.6" height="22" rx="4" fill="#14b8a6" opacity="0.85"/>
-<text x="134.62283737024222" y="307.0" fill="#e8eaed" font-size="11">234</text>
+<rect x="110" y="292" width="18.7" height="22" rx="4" fill="#14b8a6" opacity="0.85"/>
+<text x="134.7024221453287" y="307.0" fill="#e8eaed" font-size="11">235</text>
 <text x="102" y="335.0" text-anchor="end" fill="#7b8394" font-size="11">Options</text>
 <rect x="110" y="320" width="15.5" height="22" rx="4" fill="#a855f7" opacity="0.85"/>
 <text x="131.5190311418685" y="335.0" fill="#e8eaed" font-size="11">195</text>

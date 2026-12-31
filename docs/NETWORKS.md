@@ -1,15 +1,15 @@
 ---
 type: network-index
-updated: 2026-12-26
-total_subgraphs: 15596
+updated: 2026-12-31
+total_subgraphs: 15599
 ---
 
 # Subgraph Networks
 
 | Network | Count | % | File |
 |---------|-------|---|------|
-| Ethereum | 2,537 | 16.3% | [View](networks/mainnet.md) |
-| Base | 1,888 | 12.1% | [View](networks/base.md) |
+| Ethereum | 2,538 | 16.3% | [View](networks/mainnet.md) |
+| Base | 1,890 | 12.1% | [View](networks/base.md) |
 | BSC | 1,726 | 11.1% | [View](networks/bsc.md) |
 | Arbitrum | 1,473 | 9.4% | [View](networks/arbitrum-one.md) |
 | Polygon | 1,333 | 8.5% | [View](networks/matic.md) |
