@@ -2,7 +2,7 @@
 network: linea
 count: 321
 percentage: 2.1
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # Linea Subgraphs
@@ -13,31 +13,31 @@ updated: 2026-12-31
 
 | Name | Domain | Protocol | Reliability | 30d Queries |
 |------|--------|----------|-------------|-------------|
-| verax-v2-linea | identity | general | 0.79 | 1,622,781 |
-| tracker-v2-linea | identity | bridge | 0.67 | 98,577 |
-| exchange v3 linea | defi | dex | 0.66 | 52,163 |
-| linea-v1-lynex | defi | yield-aggregator | 0.66 | 81,877 |
-| unlock-protocol-linea | nfts | general | 0.65 | 51,073 |
+| verax-v2-linea | identity | general | 0.79 | 1,624,828 |
+| tracker-v2-linea | identity | bridge | 0.67 | 98,717 |
+| exchange v3 linea | defi | dex | 0.66 | 52,403 |
+| linea-v1-lynex | defi | yield-aggregator | 0.66 | 80,216 |
+| unlock-protocol-linea | nfts | general | 0.65 | 51,331 |
 | nile-cl | defi | dex | 0.64 | 718 |
-| Protocol V3 Linea | defi | lending | 0.64 | 21,578 |
-| ens-linea-mainnet | identity | name-service | 0.57 | 198,345 |
-| nile-legacy | dao | general | 0.56 | 1,390 |
-| linea-wave1-points-normal | defi | lending | 0.55 | 239 |
+| Protocol V3 Linea | defi | lending | 0.63 | 21,135 |
+| ens-linea-mainnet | identity | name-service | 0.57 | 215,391 |
+| nile-legacy | dao | general | 0.55 | 805 |
+| linea-wave1-points-normal | defi | lending | 0.55 | 249 |
 | WOOFi Linea | analytics | dex | 0.55 | 7 |
 | linea-lynex | defi | dex | 0.54 | 53 |
 | nile-legacy-analytics | analytics | dex | 0.54 | 3 |
-| v2-linea | defi | dex | 0.54 | 16,008 |
-| linea-wave1-points-lynex | defi | dex | 0.50 | 234 |
-| Linea Blocks | infrastructure | general | 0.50 | 26,737 |
-| secta-linea-exchange-v3 | defi | dex | 0.48 | 30,833 |
-| exchange v2 linea | defi | dex | 0.46 | 101 |
-| kotaiko-v3-linea | defi | dex | 0.43 | 747 |
-| secta-linea-exchange-v2 | defi | dex | 0.41 | 30,828 |
+| v2-linea | defi | dex | 0.54 | 15,948 |
+| linea-wave1-points-lynex | defi | dex | 0.50 | 245 |
+| Linea Blocks | infrastructure | general | 0.50 | 26,792 |
+| secta-linea-exchange-v3 | defi | dex | 0.47 | 29,359 |
+| exchange v2 linea | defi | dex | 0.46 | 102 |
+| kotaiko-v3-linea | defi | dex | 0.43 | 745 |
+| secta-linea-exchange-v2 | defi | dex | 0.41 | 29,354 |
 | linea-v1-linehub | defi | yield-aggregator | 0.39 | 45 |
-| avant-linea | defi | general | 0.38 | 6,762 |
+| avant-linea | defi | general | 0.38 | 7,318 |
 | odos-linea | defi | dex | 0.37 | 35 |
-| gamma-uniswap-uniswapv-3-linea | defi | dex | 0.36 | 13,055 |
-| gamma-lynex-uniswapv3-linea | defi | dex | 0.35 | 9,697 |
+| gamma-uniswap-uniswapv-3-linea | defi | dex | 0.36 | 13,064 |
+| gamma-lynex-uniswapv3-linea | defi | dex | 0.35 | 9,700 |
 
 ## Query This Network
 

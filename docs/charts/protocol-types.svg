@@ -3,35 +3,35 @@
 <text x="300.0" y="26" text-anchor="middle" fill="#e8eaed" font-size="15" font-weight="600">Subgraphs by Protocol Type</text>
 <text x="102" y="55.0" text-anchor="end" fill="#7b8394" font-size="11">General</text>
 <rect x="110" y="40" width="460.0" height="22" rx="4" fill="#3b82f6" opacity="0.85"/>
-<text x="576.0" y="55.0" fill="#e8eaed" font-size="11">5,780</text>
+<text x="576.0" y="55.0" fill="#e8eaed" font-size="11">5,783</text>
 <text x="102" y="83.0" text-anchor="end" fill="#7b8394" font-size="11">Dex</text>
-<rect x="110" y="68" width="356.8" height="22" rx="4" fill="#8b5cf6" opacity="0.85"/>
-<text x="472.7785467128027" y="83.0" fill="#e8eaed" font-size="11">4,483</text>
+<rect x="110" y="68" width="356.7" height="22" rx="4" fill="#8b5cf6" opacity="0.85"/>
+<text x="472.67300708974585" y="83.0" fill="#e8eaed" font-size="11">4,484</text>
 <text x="102" y="111.0" text-anchor="end" fill="#7b8394" font-size="11">Lending</text>
-<rect x="110" y="96" width="120.5" height="22" rx="4" fill="#06b6d4" opacity="0.85"/>
-<text x="236.49134948096886" y="111.0" fill="#e8eaed" font-size="11">1,514</text>
+<rect x="110" y="96" width="120.4" height="22" rx="4" fill="#06b6d4" opacity="0.85"/>
+<text x="236.42884316098912" y="111.0" fill="#e8eaed" font-size="11">1,514</text>
 <text x="102" y="139.0" text-anchor="end" fill="#7b8394" font-size="11">Staking</text>
 <rect x="110" y="124" width="74.7" height="22" rx="4" fill="#f59e0b" opacity="0.85"/>
-<text x="190.73010380622839" y="139.0" fill="#e8eaed" font-size="11">939</text>
+<text x="190.6913366764655" y="139.0" fill="#e8eaed" font-size="11">939</text>
 <text x="102" y="167.0" text-anchor="end" fill="#7b8394" font-size="11">Bridge</text>
-<rect x="110" y="152" width="67.3" height="22" rx="4" fill="#10b981" opacity="0.85"/>
-<text x="183.32871972318338" y="167.0" fill="#e8eaed" font-size="11">846</text>
+<rect x="110" y="152" width="67.4" height="22" rx="4" fill="#10b981" opacity="0.85"/>
+<text x="183.37333563894174" y="167.0" fill="#e8eaed" font-size="11">847</text>
 <text x="102" y="195.0" text-anchor="end" fill="#7b8394" font-size="11">Nft Marketpla...</text>
 <rect x="110" y="180" width="36.1" height="22" rx="4" fill="#ec4899" opacity="0.85"/>
-<text x="152.13148788927336" y="195.0" fill="#e8eaed" font-size="11">454</text>
+<text x="152.11274425038908" y="195.0" fill="#e8eaed" font-size="11">454</text>
 <text x="102" y="223.0" text-anchor="end" fill="#7b8394" font-size="11">Yield Aggrega...</text>
 <rect x="110" y="208" width="34.9" height="22" rx="4" fill="#f97316" opacity="0.85"/>
-<text x="150.93771626297578" y="223.0" fill="#e8eaed" font-size="11">439</text>
+<text x="150.91959190731455" y="223.0" fill="#e8eaed" font-size="11">439</text>
 <text x="102" y="251.0" text-anchor="end" fill="#7b8394" font-size="11">Governance</text>
 <rect x="110" y="236" width="34.1" height="22" rx="4" fill="#6366f1" opacity="0.85"/>
-<text x="150.14186851211073" y="251.0" fill="#e8eaed" font-size="11">429</text>
+<text x="150.12415701193152" y="251.0" fill="#e8eaed" font-size="11">429</text>
 <text x="102" y="279.0" text-anchor="end" fill="#7b8394" font-size="11">Perpetuals</text>
 <rect x="110" y="264" width="22.7" height="22" rx="4" fill="#ef4444" opacity="0.85"/>
-<text x="138.681660899654" y="279.0" fill="#e8eaed" font-size="11">285</text>
+<text x="138.66989451841604" y="279.0" fill="#e8eaed" font-size="11">285</text>
 <text x="102" y="307.0" text-anchor="end" fill="#7b8394" font-size="11">Name Service</text>
 <rect x="110" y="292" width="18.7" height="22" rx="4" fill="#14b8a6" opacity="0.85"/>
-<text x="134.7024221453287" y="307.0" fill="#e8eaed" font-size="11">235</text>
+<text x="134.69272004150096" y="307.0" fill="#e8eaed" font-size="11">235</text>
 <text x="102" y="335.0" text-anchor="end" fill="#7b8394" font-size="11">Options</text>
 <rect x="110" y="320" width="15.5" height="22" rx="4" fill="#a855f7" opacity="0.85"/>
-<text x="131.5190311418685" y="335.0" fill="#e8eaed" font-size="11">195</text>
+<text x="131.5109804599689" y="335.0" fill="#e8eaed" font-size="11">195</text>
 </svg>

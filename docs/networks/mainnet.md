@@ -2,7 +2,7 @@
 network: mainnet
 count: 2538
 percentage: 16.3
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # Ethereum Subgraphs
@@ -13,31 +13,31 @@ updated: 2026-12-31
 
 | Name | Domain | Protocol | Reliability | 30d Queries |
 |------|--------|----------|-------------|-------------|
-| Uniswap-V3 | defi | dex | 0.97 | 16,317,641 |
-| Uniswap V2 | defi | dex | 0.93 | 4,147,367 |
-| snapshot | dao | governance | 0.91 | 2,335,856 |
-| uniswap-v4-ethereum | defi | dex | 0.90 | 2,163,793 |
-| ENS | identity | name-service | 0.90 | 9,801,172 |
-| ENS-network | identity | name-service | 0.90 | 9,801,172 |
-| uniswap-v2-ethereum | defi | dex | 0.88 | 194,553 |
-| Enzyme Core | defi | staking | 0.88 | 3,627,261 |
-| Lido | defi | staking | 0.88 | 2,030,972 |
-| protocol-v3 | defi | lending | 0.87 | 1,531,648 |
-| Uniswap V3 Mainnet | defi | dex | 0.86 | 463,546 |
-| Uni V3 Staker Mainnet | defi | staking | 0.84 | 252,934 |
-| Exchange | defi | dex | 0.84 | 1,446,437 |
-| sofa ethereum opt | defi | lending | 0.84 | 3,608,565 |
-| etherfi-v2-main | nfts | staking | 0.84 | 725,011 |
-| Request Payments Mainnet | infrastructure | dex | 0.83 | 840,637 |
-| Balancer V2 | defi | dex | 0.83 | 675,152 |
-| inverse-governance-subgraph | dao | governance | 0.82 | 915,902 |
-| Ethereum Blocks | analytics | dex | 0.82 | 955,355 |
-| Aave V2 Ethereum | defi | lending | 0.82 | 301,568 |
-| LIS_mainnet | defi | general | 0.81 | 3,604,457 |
-| LIS_AAVE_PROD | identity | lending | 0.81 | 2,434,110 |
-| onyx_graph | dao | governance | 0.81 | 2,573,583 |
-| Graph Network Ethereum | infrastructure | staking | 0.80 | 834,407 |
-| Polygon Root Subgraph | infrastructure | staking | 0.79 | 47,080 |
+| Uniswap-V3 | defi | dex | 0.97 | 16,183,204 |
+| Uniswap V2 | defi | dex | 0.93 | 4,093,382 |
+| snapshot | dao | governance | 0.91 | 2,340,798 |
+| uniswap-v4-ethereum | defi | dex | 0.90 | 2,144,767 |
+| ENS | identity | name-service | 0.90 | 9,873,588 |
+| ENS-network | identity | name-service | 0.90 | 9,873,588 |
+| uniswap-v2-ethereum | defi | dex | 0.88 | 187,001 |
+| Enzyme Core | defi | staking | 0.88 | 3,681,142 |
+| Lido | defi | staking | 0.88 | 1,920,901 |
+| protocol-v3 | defi | lending | 0.87 | 1,443,599 |
+| Uniswap V3 Mainnet | defi | dex | 0.86 | 463,795 |
+| Uni V3 Staker Mainnet | defi | staking | 0.84 | 243,948 |
+| Exchange | defi | dex | 0.84 | 1,408,010 |
+| sofa ethereum opt | defi | lending | 0.84 | 3,617,796 |
+| etherfi-v2-main | nfts | staking | 0.84 | 724,903 |
+| Balancer V2 | defi | dex | 0.83 | 652,274 |
+| Request Payments Mainnet | infrastructure | dex | 0.83 | 743,481 |
+| inverse-governance-subgraph | dao | governance | 0.82 | 818,939 |
+| Ethereum Blocks | analytics | dex | 0.82 | 983,138 |
+| Aave V2 Ethereum | defi | lending | 0.82 | 304,295 |
+| LIS_mainnet | defi | general | 0.81 | 3,481,807 |
+| onyx_graph | dao | governance | 0.81 | 2,573,681 |
+| LIS_AAVE_PROD | identity | lending | 0.81 | 2,347,025 |
+| Graph Network Ethereum | infrastructure | staking | 0.80 | 822,243 |
+| Polygon Root Subgraph | infrastructure | staking | 0.79 | 46,779 |
 
 ## Query This Network
 

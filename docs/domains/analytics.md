@@ -2,7 +2,7 @@
 domain: analytics
 count: 764
 percentage: 4.9
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # Analytics Subgraphs
@@ -13,31 +13,31 @@ updated: 2026-12-31
 
 | Name | Network | Protocol | Reliability | 30d Queries |
 |------|---------|----------|-------------|-------------|
-| Arbitrum One Blocks | arbitrum-one | dex | 0.83 | 789,134 |
-| Ethereum Blocks | mainnet | dex | 0.82 | 955,355 |
-| Gnosis Blocks | gnosis | general | 0.81 | 187,325 |
-| Compoundor Polygon | matic | lending | 0.80 | 230,923 |
-| Compoundor Base | base | lending | 0.80 | 778,615 |
-| Compoundor Arbitrum | arbitrum-one | lending | 0.80 | 395,280 |
-| Compoundor Mainnet | mainnet | lending | 0.78 | 299,447 |
-| Compoundor Optimism | optimism | lending | 0.78 | 196,911 |
-| maticblocks | matic | dex | 0.77 | 13,095 |
-| holiverse-analytics | matic | dex | 0.77 | 810,961 |
-| Compoundor BNB | bsc | lending | 0.77 | 222,406 |
-| Connext Mainnet | mainnet | bridge | 0.76 | 3,940 |
-| orizon | bsc | staking | 0.74 | 156,935 |
-| fna-metrcis2 | bsc | staking | 0.72 | 26,224 |
-| Orbs TWAP - BSC | bsc | general | 0.71 | 242,222 |
-| Connext Gnosis | gnosis | bridge | 0.70 | 329 |
-| Lottery | bsc | dex | 0.70 | 123,301 |
-| Blocks Base | base | general | 0.68 | 6,246 |
-| Arbitrum Blocks | arbitrum-one | dex | 0.67 | 6,824 |
-| cedefi-mainnet | mainnet | general | 0.67 | 128,380 |
-| WOOFi Arbitrum | arbitrum-one | dex | 0.67 | 584 |
-| metrics | bsc | staking | 0.67 | 17,248 |
-| BNB Chain Block | bsc | general | 0.66 | 31,740 |
+| Arbitrum One Blocks | arbitrum-one | dex | 0.83 | 792,128 |
+| Ethereum Blocks | mainnet | dex | 0.82 | 983,138 |
+| Gnosis Blocks | gnosis | general | 0.81 | 181,842 |
+| Compoundor Polygon | matic | lending | 0.80 | 230,491 |
+| Compoundor Base | base | lending | 0.80 | 766,378 |
+| Compoundor Arbitrum | arbitrum-one | lending | 0.80 | 395,815 |
+| Compoundor Mainnet | mainnet | lending | 0.78 | 301,228 |
+| Compoundor Optimism | optimism | lending | 0.78 | 196,643 |
+| maticblocks | matic | dex | 0.77 | 13,040 |
+| holiverse-analytics | matic | dex | 0.77 | 796,631 |
+| Compoundor BNB | bsc | lending | 0.77 | 222,117 |
+| Connext Mainnet | mainnet | bridge | 0.76 | 3,834 |
+| orizon | bsc | staking | 0.74 | 154,000 |
+| fna-metrcis2 | bsc | staking | 0.72 | 25,020 |
+| Orbs TWAP - BSC | bsc | general | 0.71 | 228,271 |
+| Connext Gnosis | gnosis | bridge | 0.70 | 317 |
+| Lottery | bsc | dex | 0.70 | 121,382 |
+| Blocks Base | base | general | 0.69 | 6,336 |
+| Arbitrum Blocks | arbitrum-one | dex | 0.67 | 6,423 |
+| cedefi-mainnet | mainnet | general | 0.67 | 125,702 |
+| WOOFi Arbitrum | arbitrum-one | dex | 0.67 | 601 |
+| metrics | bsc | staking | 0.67 | 16,508 |
+| BNB Chain Block | bsc | general | 0.66 | 31,733 |
 | Connext Polygon | matic | bridge | 0.66 | 20 |
-| WOOFi Optimism Testing | optimism | dex | 0.65 | 2,578 |
+| WOOFi Optimism Testing | optimism | dex | 0.65 | 2,528 |
 
 ## Query This Domain
 
