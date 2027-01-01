@@ -1,43 +1,43 @@
 ---
 network: base
-count: 1890
+count: 1882
 percentage: 12.1
 updated: 2027-01-01
 ---
 
 # Base Subgraphs
 
-**1,890** subgraphs (12.1% of registry)
+**1,882** subgraphs (12.1% of registry)
 
 ## Top Subgraphs by Reliability
 
 | Name | Domain | Protocol | Reliability | 30d Queries |
 |------|--------|----------|-------------|-------------|
-| uniswap-v4-base-3 | defi | dex | 0.95 | 4,534,047 |
-| Aerodrome Base Full | defi | dex | 0.92 | 1,340,964 |
-| UniV3-Base | defi | dex | 0.92 | 3,919,376 |
-| Aave V3 Base | defi | lending | 0.89 | 4,474,217 |
-| Uni V3 Staker Base | defi | staking | 0.87 | 687,529 |
-| uniswap-v3-base | defi | dex | 0.86 | 930,231 |
-| CreatorBid | defi | name-service | 0.85 | 238,003 |
-| uniswap-v2-base | defi | dex | 0.84 | 43,524 |
-| Request Payments Base | infrastructure | dex | 0.83 | 633,148 |
-| Uniswap V3 Base | defi | dex | 0.82 | 2,470,156 |
-| uniswap-v4-base | defi | dex | 0.81 | 1,396,109 |
-| Compoundor Base | analytics | lending | 0.80 | 766,378 |
-| exchange v3 base | defi | dex | 0.80 | 704,758 |
-| tracker-v2-base | identity | bridge | 0.78 | 890,362 |
-| Compound V3 Base | defi | lending | 0.78 | 129,349 |
-| llens-aggs-base | identity | name-service | 0.78 | 1,312,217 |
-| v3-base | defi | dex | 0.78 | 598,007 |
-| Uniswap V3 Base | defi | dex | 0.77 | 493,993 |
-| quickswap-v4-base | defi | dex | 0.76 | 2,172,524 |
-| Base Blocks | infrastructure | general | 0.76 | 274,399 |
-| Thirdfy Base | defi | dex | 0.75 | 13,458 |
-| Uniswap V3 Base | defi | dex | 0.75 | 137,255 |
-| base-jiffyscan | infrastructure | staking | 0.74 | 68,301 |
-| base-uniswap-v2 | defi | dex | 0.73 | 148,162 |
-| quickswap-v2-base | defi | dex | 0.72 | 530,602 |
+| uniswap-v4-base-3 | defi | dex | 0.96 | 9,068,888 |
+| Aerodrome Base Full | defi | dex | 0.91 | 1,340,719 |
+| UniV3-Base | defi | dex | 0.91 | 3,916,106 |
+| Aave V3 Base | defi | lending | 0.90 | 4,473,749 |
+| uniswap-v3-base | defi | dex | 0.86 | 929,689 |
+| uniswap-v2-base | defi | dex | 0.86 | 86,902 |
+| llens-aggs-base | identity | name-service | 0.84 | 1,309,261 |
+| Request Payments Base | infrastructure | dex | 0.83 | 632,878 |
+| Uniswap V3 Base | defi | dex | 0.82 | 2,468,589 |
+| exchange v3 base | defi | dex | 0.82 | 2,113,734 |
+| Uni V3 Staker Base | defi | staking | 0.82 | 687,294 |
+| uniswap-v4-base | defi | dex | 0.81 | 1,394,466 |
+| Compoundor Base | analytics | lending | 0.81 | 765,815 |
+| quickswap-v4-base | defi | dex | 0.79 | 2,171,441 |
+| Uniswap V3 Base | defi | dex | 0.79 | 987,226 |
+| tracker-v2-base | identity | bridge | 0.79 | 890,299 |
+| v3-base | defi | dex | 0.78 | 600,654 |
+| Compound V3 Base | defi | lending | 0.78 | 129,237 |
+| Base Blocks | infrastructure | general | 0.77 | 274,492 |
+| base-uniswap-v2 | defi | dex | 0.75 | 444,390 |
+| Uniswap V3 Base | defi | dex | 0.75 | 137,239 |
+| Thirdfy Base | defi | dex | 0.74 | 13,444 |
+| base-jiffyscan | infrastructure | staking | 0.73 | 68,149 |
+| CreatorBid | defi | name-service | 0.73 | 238,893 |
+| quickswap-v2-base | defi | dex | 0.73 | 530,032 |
 
 ## Query This Network
 
